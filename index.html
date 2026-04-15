@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Direction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #fafbff;
+      --border: #e7e9f2;
+      --text: #121826;
+      --muted: #667085;
+      --muted-2: #98a2b3;
+      --primary: #111827;
+      --success: #16a34a;
+      --shadow-sm: 0 1px 2px rgba(16,24,40,.04);
+      --shadow-md: 0 10px 30px rgba(17,24,39,.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body { min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246,247,251,.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(231,233,242,.9);
+    }
+
+    .topbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #111827, #374151);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .desktop-nav button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 8px 0;
+      position: relative;
+    }
+
+    .desktop-nav button.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .desktop-nav button.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+    }
+
+    .page {
+      max-width: var(--container);
+      margin: 0 auto;
+      width: 100%;
+      padding: 28px 20px 110px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp .28s ease;
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+    }
+
+    .hero-main h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+      max-width: 760px;
+    }
+
+    .hero-main p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 720px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface-2);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-side h3,
+    .card h3,
+    .stat-title,
+    .subcard h4 { letter-spacing: -.02em; }
+
+    .hero-side h3 { margin: 0 0 8px; font-size: 16px; }
+
+    .hero-side p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .list-compact {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-compact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-top: 7px;
+      background: var(--text);
+      opacity: .7;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #344054;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: #c7d2fe;
+      box-shadow: 0 0 0 4px rgba(37,99,235,.08);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--text); color: white; box-shadow: var(--shadow-sm); }
+    .btn-secondary { background: white; color: var(--text); border-color: var(--border); }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    .btn-success {
+      background: #ecfdf3;
+      color: #027a48;
+      border-color: #abefc6;
+      cursor: default;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -.03em;
+    }
+
+    .section-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      max-width: 700px;
+    }
+
+    .progress-wrap { width: 100%; max-width: 300px; }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .track {
+      height: 8px;
+      background: #eaecf5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      width: 0%;
+      height: 100%;
+      background: var(--text);
+      transition: width .25s ease;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .quiz-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .question-title {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      max-width: 840px;
+    }
+
+    .question-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 14px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #d0d5dd;
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #f2f4f7;
+      color: #475467;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .option-arrow { color: var(--muted-2); font-size: 18px; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      margin-bottom: 6px;
+    }
+
+    .stat-title { font-size: 12px; color: var(--muted); }
+
+    .feature-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .feature-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature-row:last-child { border-bottom: none; }
+
+    .feature-row strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .feature-row span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .stack { display: grid; gap: 14px; }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card.clickable {
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+
+    .card.clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #d0d5dd;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      color: #475467;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    .metric-box {
+      min-width: 108px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 4px;
+      letter-spacing: -.03em;
+    }
+
+    .metric-box span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .subcard {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .subcard h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    .subcard p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .info-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .info-pill {
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .info-pill strong {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 5px;
+    }
+
+    .info-pill span {
+      display: block;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .roadmap {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .roadmap li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .step {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #f2f4f7;
+      color: #475467;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid var(--border);
+      color: #344054;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .teacher-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .teacher-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      transition: box-shadow .15s ease, transform .15s ease;
+    }
+
+    .teacher-row:hover {
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .teacher-copy { min-width: 0; }
+
+    .teacher-name {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .teacher-meta {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .teacher-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .pill-mini {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .save-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .save-btn.saved {
+      background: #ecfdf3;
+      color: #027a48;
+      border-color: #abefc6;
+    }
+
+    .save-btn.saved::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 0 0 rgba(22,163,74,.18);
+      animation: pulseRing .55s ease-out;
+    }
+
+    @keyframes pulseRing {
+      from { box-shadow: 0 0 0 0 rgba(22,163,74,.18); }
+      to { box-shadow: 0 0 0 16px rgba(22,163,74,0); }
+    }
+
+    .cart-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 60;
+      background: #111827;
+      color: white;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 40px rgba(17,24,39,.18);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+      transform: translateY(24px) scale(.98);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .cart-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .cart-copy strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .cart-copy span {
+      display: block;
+      font-size: 12px;
+      color: rgba(255,255,255,.72);
+      line-height: 1.45;
+    }
+
+    .cart-fly {
+      position: fixed;
+      z-index: 65;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #111827;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: min(920px, calc(100% - 20px));
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      gap: 8px;
+      z-index: 35;
+    }
+
+    .bottom-nav.hidden { display: none; }
+
+    .bottom-nav button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      border-radius: 12px;
+      padding: 11px 8px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .bottom-nav button.active,
+    .bottom-nav button:hover {
+      background: #f2f4f7;
+      color: var(--text);
+    }
+
+    .empty-state { text-align: left; }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      letter-spacing: -.03em;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+      max-width: 700px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-2,
+      .dashboard-grid,
+      .field-grid,
+      .info-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .desktop-nav { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 22px 14px 108px; }
+      .topbar-inner { padding: 12px 14px; }
+      .panel, .question-card, .card { padding: 16px; }
+      .hero-main h1 { font-size: 34px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .row-top { flex-direction: column; }
+      .metric-box { width: 100%; }
+      .teacher-row { flex-direction: column; align-items: stretch; }
+      .teacher-actions { justify-content: flex-start; }
+      .bottom-nav button { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">FP</div>
+          <div class="brand-copy">
+            <div class="brand-title">1D</div>
+            <div class="brand-subtitle">Career guidance platform for students</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" id="desktopNav">
+          <button data-screen="dashboardScreen" onclick="showScreen('dashboardScreen')">For You</button>
+          <button data-screen="resultsScreen" onclick="showScreen('resultsScreen')">Careers</button>
+          <button data-screen="classesScreen" onclick="showScreen('classesScreen')">Classes</button>
+          <button data-screen="teachersScreen" onclick="showScreen('teachersScreen')">Teachers</button>
+          <button data-screen="planScreen" onclick="showScreen('planScreen')">My Plan</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section id="welcomeScreen" class="screen active">
+        <div class="hero">
+          <div class="panel hero-main">
+            <div class="hero-kicker">Student career matching + action planning</div>
+            <h1>Career guidance that continues after the quiz.</h1>
+            <p>
+              1D helps students understand which careers fit their interests and current skill level, then turns that into practical next steps: classes, teachers, and a plan they can keep using over time.
+            </p>
+          </div>
+
+          <div class="panel hero-side">
+            <h3>What the platform helps with</h3>
+            <p>
+              Instead of stopping at a personality-style result, the platform connects each recommendation to learning options, teacher profiles, and a saved next-step plan.
+            </p>
+
+            <div class="list-compact">
+              <div class="list-compact-item"><span class="dot"></span><span>Career matches based on interests and current abilities</span></div>
+              <div class="list-compact-item"><span class="dot"></span><span>Clickable classes with format, duration, price, type, and fit explanation</span></div>
+              <div class="list-compact-item"><span class="dot"></span><span>Teacher profiles with specialties, offerings, and class locations by city</span></div>
+              <div class="list-compact-item"><span class="dot"></span><span>Saved plan that keeps the platform useful after first use</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="section-header" style="margin-bottom:0;">
+              <div>
+                <h2 style="margin:0;font-size:24px;">Start your assessment</h2>
+                <p>We’ll use your answers to build your first dashboard, career recommendations, and class suggestions.</p>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label class="label" for="nameInput">Your name</label>
+                <input id="nameInput" class="input" type="text" placeholder="Enter your name" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="gradeInput">Your grade</label>
+                <select id="gradeInput" class="select">
+                  <option value="">Select your grade</option>
+                  <option>Grade 6</option>
+                  <option>Grade 7</option>
+                  <option>Grade 8</option>
+                  <option>Grade 9</option>
+                  <option>Grade 10</option>
+                  <option>Grade 11</option>
+                  <option>Grade 12</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="cityInput">Your city</label>
+                <select id="cityInput" class="select">
+                  <option>Hanoi</option>
+                  <option>Ho Chi Minh City</option>
+                  <option>Da Nang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-header" style="margin-bottom:0;">
+              <div>
+                <h2 style="margin:0;font-size:24px;">How the flow works</h2>
+                <p>The same recommendation system powers careers, classes, teacher matches, and your saved plan.</p>
+              </div>
+            </div>
+
+            <div class="feature-stack">
+              <div class="feature-row">
+                <strong>1. Take the quiz</strong>
+                <span>Answer questions about interests and current strengths.</span>
+              </div>
+              <div class="feature-row">
+                <strong>2. Review your matches</strong>
+                <span>Open each career path and see why it fits.</span>
+              </div>
+              <div class="feature-row">
+                <strong>3. Explore classes and teachers</strong>
+                <span>Go from recommendation to concrete learning options.</span>
+              </div>
+              <div class="feature-row">
+                <strong>4. Save your next move</strong>
+                <span>Turn the result into a plan you can return to later.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quizScreen" class="screen">
+        <div class="section-header">
+          <div>
+            <h2>Career assessment</h2>
+            <p id="quizIntro">We’re starting with your interests.</p>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="progressText">Question 1 of 8</span>
+              <span id="progressPercent">12%</span>
+            </div>
+            <div class="track">
+              <div id="progressFill" class="fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div id="quizType" class="quiz-chip">Interest quiz</div>
+          <h3 id="questionText" class="question-title"></h3>
+          <p class="question-sub">Pick the answer that feels most accurate for you right now.</p>
+          <div id="optionsContainer" class="options"></div>
+        </div>
+      </section>
+
+      <section id="dashboardScreen" class="screen">
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="section-header" style="margin-bottom:0;">
+              <div>
+                <h2 id="dashGreeting">Your dashboard</h2>
+                <p id="dashSummary">This view summarizes your strongest match and the next actions currently recommended for you.</p>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div id="statCareer" class="stat-value">—</div>
+                <div class="stat-title">Top career</div>
+              </div>
+              <div class="stat-card">
+                <div id="statLevel" class="stat-value">—</div>
+                <div class="stat-title">Current level</div>
+              </div>
+              <div class="stat-card">
+                <div id="statClasses" class="stat-value">0</div>
+                <div class="stat-title">Suggested classes</div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="planTopCareerBtn">Plan for my top career</button>
+              <button class="btn btn-secondary" onclick="showScreen('resultsScreen')">View other career matches</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-header" style="margin-bottom:0;">
+              <div>
+                <h2 style="font-size:24px;">What to do next</h2>
+                <p>The dashboard is designed to push users from recommendation to action.</p>
+              </div>
+            </div>
+
+            <div class="feature-stack">
+              <div class="feature-row">
+                <strong>Review your strongest path</strong>
+                <span>Open your top career and read the reasoning behind it.</span>
+              </div>
+              <div class="feature-row">
+                <strong>Compare class options</strong>
+                <span>See which learning options fit your current level and city.</span>
+              </div>
+              <div class="feature-row">
+                <strong>Choose a teacher</strong>
+                <span>Compare styles, ratings, and specialties before saving one.</span>
+              </div>
+              <div class="feature-row">
+                <strong>Save your next step</strong>
+                <span>Keep the platform useful over time instead of ending at the quiz result.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultsScreen" class="screen">
+        <div class="section-header">
+          <div>
+            <h2>Your career matches</h2>
+            <p>These are your alternative career plans. Open each one to compare its roadmap, classes, and teacher recommendations.</p>
+          </div>
+          <div id="summaryBox" class="meta-badge">Assessment complete</div>
+        </div>
+
+        <div id="resultsContainer" class="stack"></div>
+      </section>
+
+      <section id="careerDetailScreen" class="screen">
+        <div class="back-link" onclick="showScreen('resultsScreen')">← Back to career matches</div>
+        <div id="careerDetailContent"></div>
+      </section>
+
+      <section id="classesScreen" class="screen">
+        <div class="back-link" onclick="showScreen('careerDetailScreen')">← Back to career path</div>
+        <div class="section-header">
+          <div>
+            <h2>Recommended classes</h2>
+            <p>These classes are selected from your strongest path and current level. Open any one to see full details and teacher options.</p>
+          </div>
+        </div>
+        <div id="classesContainer" class="stack"></div>
+      </section>
+
+      <section id="classDetailScreen" class="screen">
+        <div class="back-link" onclick="goBackFromClassDetail()">← Back</div>
+        <div id="classDetailContent"></div>
+      </section>
+
+      <section id="teachersScreen" class="screen">
+        <div class="section-header">
+          <div>
+            <h2>Teacher matches</h2>
+            <p>These teacher profiles are pulled from your recommended classes. Open one to compare specialties and offered classes.</p>
+          </div>
+        </div>
+        <div id="teachersContainer" class="stack"></div>
+      </section>
+
+      <section id="teacherDetailScreen" class="screen">
+        <div class="back-link" onclick="showScreen('teachersScreen')">← Back to teachers</div>
+        <div id="teacherDetailContent"></div>
+      </section>
+
+      <section id="planScreen" class="screen">
+        <div class="section-header">
+          <div>
+            <h2>My plan</h2>
+            <p>Your saved career direction, teacher choices, and next class live here so the platform remains useful after the first recommendation.</p>
+          </div>
+        </div>
+        <div id="planContent"></div>
+      </section>
+    </main>
+
+    <div id="bottomNav" class="bottom-nav hidden">
+      <button data-screen="dashboardScreen" onclick="showScreen('dashboardScreen')">For You</button>
+      <button data-screen="resultsScreen" onclick="showScreen('resultsScreen')">Careers</button>
+      <button data-screen="classesScreen" onclick="showScreen('classesScreen')">Classes</button>
+      <button data-screen="teachersScreen" onclick="showScreen('teachersScreen')">Teachers</button>
+      <button data-screen="planScreen" onclick="showScreen('planScreen')">My Plan</button>
+    </div>
+
+    <div id="cartToast" class="cart-toast">
+      <div class="cart-icon">✓</div>
+      <div class="cart-copy">
+        <strong>Added to your plan</strong>
+        <span id="cartToastText">Saved successfully.</span>
+      </div>
+    </div>
+
+    <div id="cartFly" class="cart-fly"></div>
+  </div>
+
+  <script>
+    const careers = {
+      Marketing: {
+        icon: "📣",
+        description: "A strong fit for students who enjoy communication, content, campaigns, and working with ideas that reach people.",
+        requiredStrengths: ["Communication", "Creativity", "Presentation"],
+        majors: ["Marketing", "Communications", "Media", "Business"],
+        outlook: "High demand across branding, digital media, content, and growth teams.",
+        roadmap: [
+          "Strengthen speaking, writing, and presentation confidence.",
+          "Learn content, branding, and audience basics.",
+          "Practice through projects such as school campaigns or media work.",
+          "Explore majors and internships connected to media, business, or communications."
+        ],
+        parentView: "This path suits students with strong communication and creativity, and it leads to broad career options across many industries."
+      },
+      SoftwareEngineering: {
+        icon: "💻",
+        description: "A strong fit for students who enjoy structured problem solving, systems thinking, and building useful products through technology.",
+        requiredStrengths: ["Logic", "Math", "Problem Solving"],
+        majors: ["Computer Science", "Software Engineering", "IT", "Data Science"],
+        outlook: "Very strong demand and salary growth in both Vietnam and global markets.",
+        roadmap: [
+          "Build stronger foundations in logic and math.",
+          "Learn a beginner-friendly programming language and create simple projects.",
+          "Practice problem solving consistently through coding exercises.",
+          "Build a portfolio and explore clubs, hackathons, or internships."
+        ],
+        parentView: "This path offers strong long-term demand, high salary potential, and a very clear skill-building progression."
+      },
+      Medicine: {
+        icon: "🩺",
+        description: "A strong fit for students who want to help people directly and are comfortable with disciplined, science-heavy preparation.",
+        requiredStrengths: ["Science", "Discipline", "Empathy"],
+        majors: ["Medicine", "Pharmacy", "Nursing", "Biomedical Science"],
+        outlook: "Stable, respected, and valuable over the long term.",
+        roadmap: [
+          "Strengthen biology and chemistry fundamentals.",
+          "Build stronger study discipline and resilience.",
+          "Take part in health-related volunteering or exposure activities.",
+          "Prepare for long-term academic and practical training."
+        ],
+        parentView: "This is a stable and respected path for students who are academically strong and motivated by helping others."
+      },
+      GraphicDesign: {
+        icon: "🎨",
+        description: "A strong fit for students who enjoy visual thinking, design tools, style, and turning ideas into clear visual work.",
+        requiredStrengths: ["Creativity", "Visual Sense", "Expression"],
+        majors: ["Graphic Design", "Multimedia", "UX/UI Design", "Visual Arts"],
+        outlook: "Growing opportunities in branding, content, media, and digital product design.",
+        roadmap: [
+          "Develop stronger visual judgment and design basics.",
+          "Learn practical tools such as Canva, Figma, or Photoshop.",
+          "Create a small portfolio with posters, layouts, or brand mockups.",
+          "Explore internships, competitions, or freelance starter projects."
+        ],
+        parentView: "This path suits highly creative students and can lead to careers in branding, media, product design, and digital content."
+      }
+    };
+
+    const classCatalog = [
+      {
+        id: "mkt1",
+        career: "Marketing",
+        level: "beginner",
+        title: "Public Speaking for Shy Beginners",
+        teacherIds: ["t2", "t9"],
+        classType: "Presentation and Confidence Foundations",
+        format: "Offline",
+        duration: "6 weeks",
+        price: "$45",
+        rating: "4.8",
+        locations: { "Hanoi": "Ba Dinh Speaking Studio", "Ho Chi Minh City": "District 3 Skills Hub", "Da Nang": "Hai Chau Speaking Room" },
+        description: "A beginner-friendly class focused on confidence, speaking structure, and practical presentation drills.",
+        whyFit: "Recommended because your marketing interest is high, but your communication confidence still needs support.",
+        skills: ["Presentation", "Confidence", "Communication"]
+      },
+      {
+        id: "mkt2",
+        career: "Marketing",
+        level: "medium",
+        title: "Intro to Content Marketing",
+        teacherIds: ["t1", "t10"],
+        classType: "Content Strategy and Digital Marketing",
+        format: "Online",
+        duration: "8 weeks",
+        price: "$60",
+        rating: "4.9",
+        locations: { "Hanoi": "Online", "Ho Chi Minh City": "Online", "Da Nang": "Online" },
+        description: "A practical introduction to storytelling, audience targeting, and how content supports campaigns.",
+        whyFit: "Recommended because you already have a communication base and can start building real marketing skills.",
+        skills: ["Content", "Branding", "Strategy"]
+      },
+      {
+        id: "mkt3",
+        career: "Marketing",
+        level: "strong",
+        title: "Digital Campaign Studio",
+        teacherIds: ["t1", "t10"],
+        classType: "Campaign Planning and Performance Marketing",
+        format: "Hybrid",
+        duration: "10 weeks",
+        price: "$95",
+        rating: "4.9",
+        locations: { "Hanoi": "Cau Giay Campaign Lab", "Ho Chi Minh City": "District 1 Media Studio", "Da Nang": "Thanh Khe Growth Hub" },
+        description: "A project-based class on planning and executing mini digital campaigns.",
+        whyFit: "Recommended because your profile shows a strong marketing fit and readiness for hands-on work.",
+        skills: ["Campaigns", "Analytics", "Content"]
+      },
+      {
+        id: "se1",
+        career: "SoftwareEngineering",
+        level: "beginner",
+        title: "Python Foundations for Beginners",
+        teacherIds: ["t3", "t11"],
+        classType: "Intro Programming / Python Basics",
+        format: "Online + In-person options",
+        duration: "8 weeks",
+        price: "$55",
+        rating: "4.8",
+        locations: { "Hanoi": "Cau Giay Learning Hub", "Ho Chi Minh City": "District 3 Tech Studio", "Da Nang": "Hai Chau Coding Center" },
+        description: "A beginner-safe coding class that uses small projects to teach core Python concepts.",
+        whyFit: "Recommended because you’re interested in tech, but need a friendlier and more structured starting point.",
+        skills: ["Python", "Coding Basics", "Logic"]
+      },
+      {
+        id: "se2",
+        career: "SoftwareEngineering",
+        level: "medium",
+        title: "Web Development Starter Lab",
+        teacherIds: ["t3", "t12"],
+        classType: "Frontend Web Development",
+        format: "Hybrid",
+        duration: "10 weeks",
+        price: "$80",
+        rating: "4.9",
+        locations: { "Hanoi": "Nam Tu Liem Dev Campus", "Ho Chi Minh City": "Binh Thanh Web Lab", "Da Nang": "Online" },
+        description: "Build simple websites using HTML, CSS, and JavaScript through practical assignments.",
+        whyFit: "Recommended because your logic skills are growing and you’re ready for applied technical projects.",
+        skills: ["HTML", "CSS", "JavaScript"]
+      },
+      {
+        id: "se3",
+        career: "SoftwareEngineering",
+        level: "strong",
+        title: "Data Structures Bootcamp",
+        teacherIds: ["t4", "t12"],
+        classType: "Algorithms and Data Structures",
+        format: "Online",
+        duration: "8 weeks",
+        price: "$110",
+        rating: "4.7",
+        locations: { "Hanoi": "Online", "Ho Chi Minh City": "Online", "Da Nang": "Online" },
+        description: "An intermediate course focused on algorithms, data structures, and problem solving.",
+        whyFit: "Recommended because your math and logic profile is already strong enough for deeper technical work.",
+        skills: ["Algorithms", "Problem Solving", "Data Structures"]
+      },
+      {
+        id: "med1",
+        career: "Medicine",
+        level: "beginner",
+        title: "Biology Foundation Support",
+        teacherIds: ["t5", "t13"],
+        classType: "Cambridge IGCSE Biology Support",
+        format: "Offline",
+        duration: "6 weeks",
+        price: "$50",
+        rating: "4.7",
+        locations: { "Hanoi": "Dong Da Science Room", "Ho Chi Minh City": "District 5 Med Prep Center", "Da Nang": "Hai Chau Science Class" },
+        description: "A support class for students who want health-related careers but need stronger biology basics.",
+        whyFit: "Recommended because your medicine fit is high, but your science level still needs reinforcement.",
+        skills: ["Biology", "Study Skills", "Foundations"]
+      },
+      {
+        id: "med2",
+        career: "Medicine",
+        level: "medium",
+        title: "Health Science Accelerator",
+        teacherIds: ["t5", "t6"],
+        classType: "A-Level Biology and Chemistry Prep",
+        format: "Hybrid",
+        duration: "8 weeks",
+        price: "$78",
+        rating: "4.8",
+        locations: { "Hanoi": "Ba Dinh Pre-Med Lab", "Ho Chi Minh City": "District 10 Science Studio", "Da Nang": "Online" },
+        description: "A class that strengthens biology and chemistry while introducing health science thinking.",
+        whyFit: "Recommended because you have a workable science base and can now move into deeper preparation.",
+        skills: ["Biology", "Chemistry", "Health Science"]
+      },
+      {
+        id: "med3",
+        career: "Medicine",
+        level: "strong",
+        title: "Pre-Med Science Intensive",
+        teacherIds: ["t6", "t13"],
+        classType: "Advanced Pre-Med STEM Preparation",
+        format: "Online",
+        duration: "10 weeks",
+        price: "$120",
+        rating: "4.9",
+        locations: { "Hanoi": "Online", "Ho Chi Minh City": "Online", "Da Nang": "Online" },
+        description: "Advanced preparation for students considering competitive medical pathways.",
+        whyFit: "Recommended because your science profile is strong enough for more ambitious preparation.",
+        skills: ["Advanced Biology", "Chemistry", "Exam Prep"]
+      },
+      {
+        id: "gd1",
+        career: "GraphicDesign",
+        level: "beginner",
+        title: "Canva and Visual Basics",
+        teacherIds: ["t7", "t14"],
+        classType: "Design Fundamentals for Beginners",
+        format: "Online",
+        duration: "5 weeks",
+        price: "$35",
+        rating: "4.8",
+        locations: { "Hanoi": "Online", "Ho Chi Minh City": "Online", "Da Nang": "Online" },
+        description: "A beginner course on layout, color, and visual confidence using accessible tools.",
+        whyFit: "Recommended because you’re creatively aligned with design but need an easier starting point.",
+        skills: ["Canva", "Layout", "Color"]
+      },
+      {
+        id: "gd2",
+        career: "GraphicDesign",
+        level: "medium",
+        title: "Portfolio Starter for Student Designers",
+        teacherIds: ["t7", "t8"],
+        classType: "Graphic Design Portfolio Studio",
+        format: "Hybrid",
+        duration: "8 weeks",
+        price: "$65",
+        rating: "4.9",
+        locations: { "Hanoi": "Tay Ho Design Studio", "Ho Chi Minh City": "Thu Duc Creative Lab", "Da Nang": "Hai Chau Design Room" },
+        description: "Build a starter portfolio through posters, brand exercises, and content layouts.",
+        whyFit: "Recommended because your visual level is solid enough to begin producing real work.",
+        skills: ["Portfolio", "Typography", "Branding"]
+      },
+      {
+        id: "gd3",
+        career: "GraphicDesign",
+        level: "strong",
+        title: "Figma and Brand Identity Studio",
+        teacherIds: ["t8", "t14"],
+        classType: "Brand Identity and UI Systems",
+        format: "Online",
+        duration: "9 weeks",
+        price: "$98",
+        rating: "4.8",
+        locations: { "Hanoi": "Online", "Ho Chi Minh City": "Online", "Da Nang": "Online" },
+        description: "A more advanced class focused on brand identity systems, Figma, and digital design workflows.",
+        whyFit: "Recommended because your creative profile suggests readiness for stronger portfolio-level work.",
+        skills: ["Figma", "Brand Identity", "UI Basics"]
+      }
+    ];
+
+    const teachers = {
+      t1: { id: "t1", name: "Ms. Linh Tran", specialty: "Marketing and Content Strategy", style: "Project-based, energetic, feedback-heavy", experience: "7 years", classes: ["mkt2", "mkt3"], rating: "4.9", bio: "Helps students turn communication and creativity into real marketing projects and portfolios." },
+      t2: { id: "t2", name: "Mr. Quang Le", specialty: "Public Speaking and Confidence", style: "Supportive, beginner-safe, practical", experience: "5 years", classes: ["mkt1"], rating: "4.8", bio: "Specializes in helping shy students become more confident speakers and presenters." },
+      t3: { id: "t3", name: "Ms. Nhi Pham", specialty: "Beginner Coding and Web Development", style: "Step-by-step, patient, beginner-friendly", experience: "6 years", classes: ["se1", "se2"], rating: "4.9", bio: "Known for helping students who are curious about tech but unsure how to start coding." },
+      t4: { id: "t4", name: "Mr. Nam Ho", specialty: "Algorithms and Problem Solving", style: "Rigorous, structured, challenge-based", experience: "8 years", classes: ["se3"], rating: "4.7", bio: "A strong fit for students who already have some coding experience and want to level up." },
+      t5: { id: "t5", name: "Ms. Thao Nguyen", specialty: "Biology and Health Science Foundations", style: "Clear, supportive, exam-aware", experience: "9 years", classes: ["med1", "med2"], rating: "4.8", bio: "Helps students build science confidence and transition into health-focused academic paths." },
+      t6: { id: "t6", name: "Dr. Bao Vu", specialty: "Pre-Med Preparation", style: "High-expectation, mentoring-focused", experience: "11 years", classes: ["med2", "med3"], rating: "4.9", bio: "Works with students preparing for more competitive medicine pathways." },
+      t7: { id: "t7", name: "Ms. Mai Do", specialty: "Student Graphic Design and Portfolio Building", style: "Creative, visual, encouraging", experience: "6 years", classes: ["gd1", "gd2"], rating: "4.9", bio: "Helps students build design confidence and create their first real portfolio pieces." },
+      t8: { id: "t8", name: "Mr. Kien Truong", specialty: "Figma, Branding and UI", style: "Studio-style, critique-driven", experience: "7 years", classes: ["gd2", "gd3"], rating: "4.8", bio: "A strong fit for students who want more serious visual design and digital branding work." },
+      t9: { id: "t9", name: "Ms. Vy Hoang", specialty: "Speech Coaching for Teens", style: "Warm, confidence-focused", experience: "4 years", classes: ["mkt1"], rating: "4.7", bio: "Works especially well with students who need a lower-pressure communication environment." },
+      t10: { id: "t10", name: "Mr. Duc Le", specialty: "Campaign Planning and Growth", style: "Structured, strategy-first", experience: "8 years", classes: ["mkt2", "mkt3"], rating: "4.8", bio: "Focuses on the practical side of digital campaigns, planning, and performance." },
+      t11: { id: "t11", name: "Mr. Phuc Tran", specialty: "Intro Programming Support", style: "Gentle, highly structured", experience: "5 years", classes: ["se1"], rating: "4.8", bio: "Specializes in helping absolute beginners become comfortable with coding foundations." },
+      t12: { id: "t12", name: "Ms. An Bui", specialty: "Frontend and Technical Interview Prep", style: "Practical, milestone-driven", experience: "7 years", classes: ["se2", "se3"], rating: "4.8", bio: "Works with students who are ready to build stronger projects and more technical depth." },
+      t13: { id: "t13", name: "Mr. Hieu Pham", specialty: "Science Support and Academic Recovery", style: "Patient, methodical, reassuring", experience: "10 years", classes: ["med1", "med3"], rating: "4.7", bio: "A strong choice for students who need clearer science foundations before moving faster." },
+      t14: { id: "t14", name: "Ms. Lan Truong", specialty: "Beginner Visual Design and Creative Confidence", style: "Friendly, visual, example-driven", experience: "5 years", classes: ["gd1", "gd3"], rating: "4.8", bio: "Helps students move from visual interest to practical design skill and confidence." }
+    };
+
+    const questions = [
+      { type: "interest", text: "What do you enjoy doing most?", options: [
+        { label: "Creating ideas, content, or expressing myself", scores: { Marketing: 3, GraphicDesign: 3, SoftwareEngineering: 0, Medicine: 0 }, abilities: {} },
+        { label: "Solving problems and figuring things out logically", scores: { Marketing: 0, GraphicDesign: 0, SoftwareEngineering: 3, Medicine: 1 }, abilities: {} },
+        { label: "Helping people and making a difference directly", scores: { Marketing: 1, GraphicDesign: 0, SoftwareEngineering: 0, Medicine: 3 }, abilities: {} }
+      ]},
+      { type: "interest", text: "Which school subject feels the most exciting to you?", options: [
+        { label: "English, media, or business", scores: { Marketing: 3, GraphicDesign: 1, SoftwareEngineering: 0, Medicine: 0 }, abilities: {} },
+        { label: "Math, IT, or physics", scores: { Marketing: 0, GraphicDesign: 0, SoftwareEngineering: 3, Medicine: 1 }, abilities: {} },
+        { label: "Biology or chemistry", scores: { Marketing: 0, GraphicDesign: 0, SoftwareEngineering: 0, Medicine: 3 }, abilities: {} }
+      ]},
+      { type: "interest", text: "What kind of future work sounds the most interesting?", options: [
+        { label: "Building brands, campaigns, or content", scores: { Marketing: 3, GraphicDesign: 2, SoftwareEngineering: 0, Medicine: 0 }, abilities: {} },
+        { label: "Building apps, systems, or digital products", scores: { Marketing: 0, GraphicDesign: 0, SoftwareEngineering: 3, Medicine: 0 }, abilities: {} },
+        { label: "Working in health or care-related environments", scores: { Marketing: 0, GraphicDesign: 0, SoftwareEngineering: 0, Medicine: 3 }, abilities: {} }
+      ]},
+      { type: "interest", text: "Which description feels closest to you?", options: [
+        { label: "Creative, social, expressive", scores: { Marketing: 3, GraphicDesign: 2, SoftwareEngineering: 0, Medicine: 0 }, abilities: {} },
+        { label: "Focused, logical, curious", scores: { Marketing: 0, GraphicDesign: 0, SoftwareEngineering: 3, Medicine: 1 }, abilities: {} },
+        { label: "Calm, caring, patient", scores: { Marketing: 0, GraphicDesign: 0, SoftwareEngineering: 0, Medicine: 3 }, abilities: {} }
+      ]},
+      { type: "ability", text: "How confident are you in math and logical thinking?", options: [
+        { label: "Very confident", scores: {}, abilities: { math: 3, logic: 3 } },
+        { label: "Somewhat confident", scores: {}, abilities: { math: 2, logic: 2 } },
+        { label: "Not very confident yet", scores: {}, abilities: { math: 1, logic: 1 } }
+      ]},
+      { type: "ability", text: "How strong are your communication and presentation skills?", options: [
+        { label: "Very strong", scores: {}, abilities: { communication: 3 } },
+        { label: "Okay, but can improve", scores: {}, abilities: { communication: 2 } },
+        { label: "I’m still shy and still learning", scores: {}, abilities: { communication: 1 } }
+      ]},
+      { type: "ability", text: "How strong are your science skills right now?", options: [
+        { label: "Very strong", scores: {}, abilities: { science: 3 } },
+        { label: "Average", scores: {}, abilities: { science: 2 } },
+        { label: "Still weak and need support", scores: {}, abilities: { science: 1 } }
+      ]},
+      { type: "ability", text: "How would you rate your creativity and visual sense?", options: [
+        { label: "Very strong", scores: {}, abilities: { creativity: 3 } },
+        { label: "Pretty good", scores: {}, abilities: { creativity: 2 } },
+        { label: "Not my strongest area", scores: {}, abilities: { creativity: 1 } }
+      ]}
+    ];
+
+    let currentQuestion = 0;
+    let userName = "";
+    let userGrade = "";
+    let userCity = "Hanoi";
+    let careerScores = resetCareerScores();
+    let abilityScores = resetAbilityScores();
+    let sortedCareerResults = [];
+    let selectedCareerKey = null;
+    let selectedClassId = null;
+    let selectedTeacherId = null;
+    let savedPlan = null;
+    let savedTeachers = JSON.parse(localStorage.getItem("1d_saved_teachers") || "[]");
+    let previousScreen = "dashboardScreen";
+
+    function resetCareerScores() {
+      return { Marketing: 0, SoftwareEngineering: 0, Medicine: 0, GraphicDesign: 0 };
+    }
+
+    function resetAbilityScores() {
+      return { math: 0, logic: 0, communication: 0, science: 0, creativity: 0 };
+    }
+
+    function persistSavedTeachers() {
+      localStorage.setItem("1d_saved_teachers", JSON.stringify(savedTeachers));
+    }
+
+    function isTeacherSaved(id) { return savedTeachers.includes(id); }
+
+    function setNavActive(id) {
+      document.querySelectorAll("[data-screen]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.screen === id);
+      });
+    }
+
+    function showScreen(id) {
+      const currentActive = document.querySelector(".screen.active");
+      if (currentActive && currentActive.id !== id) previousScreen = currentActive.id;
+
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      const bottomNav = document.getElementById("bottomNav");
+      if (id === "welcomeScreen" || id === "quizScreen") bottomNav.classList.add("hidden");
+      else bottomNav.classList.remove("hidden");
+
+      setNavActive(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz() {
+      userName = document.getElementById("nameInput").value.trim() || "Student";
+      userGrade = document.getElementById("gradeInput").value || "Student";
+      userCity = document.getElementById("cityInput").value || "Hanoi";
+      currentQuestion = 0;
+      careerScores = resetCareerScores();
+      abilityScores = resetAbilityScores();
+      sortedCareerResults = [];
+      savedPlan = null;
+      showScreen("quizScreen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      const qNum = currentQuestion + 1;
+      const total = questions.length;
+      const percent = Math.round((qNum / total) * 100);
+
+      document.getElementById("progressText").textContent = `Question ${qNum} of ${total}`;
+      document.getElementById("progressPercent").textContent = `${percent}%`;
+      document.getElementById("progressFill").style.width = `${percent}%`;
+      document.getElementById("questionText").textContent = q.text;
+      document.getElementById("quizType").textContent = q.type === "interest" ? "Interest assessment" : "Ability assessment";
+      document.getElementById("quizIntro").textContent =
+        q.type === "interest" ? "We’re starting with your interests and preferences." : "Now we’re checking your current level in key areas.";
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <div class="option-left">
+            <div class="option-badge">${String.fromCharCode(65 + i)}</div>
+            <div class="option-text">${opt.label}</div>
+          </div>
+          <div class="option-arrow">→</div>
+        `;
+        btn.onclick = () => selectOption(opt);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(option) {
+      for (const career in option.scores) careerScores[career] += option.scores[career];
+      for (const ability in option.abilities) abilityScores[ability] += option.abilities[ability];
+
+      currentQuestion++;
+      if (currentQuestion < questions.length) renderQuestion();
+      else buildResults();
+    }
+
+    function getAbilityLevel(careerKey) {
+      if (careerKey === "SoftwareEngineering") {
+        const avg = (abilityScores.math + abilityScores.logic) / 2;
+        if (avg >= 2.5) return "strong";
+        if (avg >= 1.7) return "medium";
+        return "beginner";
+      }
+      if (careerKey === "Marketing") {
+        const avg = abilityScores.communication;
+        if (avg >= 2.5) return "strong";
+        if (avg >= 1.7) return "medium";
+        return "beginner";
+      }
+      if (careerKey === "Medicine") {
+        const avg = abilityScores.science;
+        if (avg >= 2.5) return "strong";
+        if (avg >= 1.7) return "medium";
+        return "beginner";
+      }
+      if (careerKey === "GraphicDesign") {
+        const avg = abilityScores.creativity;
+        if (avg >= 2.5) return "strong";
+        if (avg >= 1.7) return "medium";
+        return "beginner";
+      }
+      return "beginner";
+    }
+
+    function levelLabel(level) {
+      if (level === "strong") return "Strong";
+      if (level === "medium") return "Growing";
+      return "Beginner";
+    }
+
+    function getWhyFits(careerKey, level) {
+      const reasons = {
+        Marketing: {
+          beginner: "You show clear interest in communication and ideas. Right now, the highest-value next step is building speaking and presentation confidence.",
+          medium: "You already have a workable communication base, so you can begin learning marketing through real content and project work.",
+          strong: "Your profile suggests a strong fit for marketing and readiness for more advanced campaign or strategy work."
+        },
+        SoftwareEngineering: {
+          beginner: "You show clear interest in technology and problem solving, but your next step should focus on stronger foundations first.",
+          medium: "You already have a workable logic base, so it makes sense to move into practical coding and project-building.",
+          strong: "Your profile suggests strong readiness for more rigorous technical learning and deeper engineering preparation."
+        },
+        Medicine: {
+          beginner: "You’re aligned with helping others, but the best next move is building stronger science fundamentals first.",
+          medium: "You already have a fair science base, so you can move into more serious health-related preparation.",
+          strong: "Your science profile and motivation suggest strong readiness for advanced medical preparation."
+        },
+        GraphicDesign: {
+          beginner: "You’re aligned with visual and creative work, but the best next step is building design confidence and visual basics.",
+          medium: "You already have a solid creative base, so you can start making portfolio pieces and more structured design work.",
+          strong: "Your profile suggests strong readiness for more serious portfolio, branding, and digital design work."
+        }
+      };
+      return reasons[careerKey][level];
+    }
+
+    function getCareerClasses(careerKey, level) {
+      return classCatalog.filter(c => c.career === careerKey && c.level === level);
+    }
+
+    function getClassLocation(item) {
+      if (!item.locations) return "Location not available";
+      return item.locations[userCity] || "Online only";
+    }
+
+    function buildResults() {
+      sortedCareerResults = Object.entries(careerScores).sort((a,b) => b[1] - a[1]);
+      const bestCareerKey = sortedCareerResults[0][0];
+      const bestLevel = getAbilityLevel(bestCareerKey);
+      const bestClasses = getCareerClasses(bestCareerKey, bestLevel);
+
+      document.getElementById("dashGreeting").textContent = `${capitalize(userName)}’s dashboard`;
+      document.getElementById("dashSummary").textContent =
+        `Your strongest match right now is ${formatCareerName(bestCareerKey)}. The platform has already turned that into recommended classes, teacher options, and a plan you can continue using.`;
+      document.getElementById("statCareer").textContent = formatCareerName(bestCareerKey);
+      document.getElementById("statLevel").textContent = levelLabel(bestLevel);
+      document.getElementById("statClasses").textContent = bestClasses.length;
+
+      const planBtn = document.getElementById("planTopCareerBtn");
+      if (planBtn) {
+        planBtn.textContent = `Plan for ${formatCareerName(bestCareerKey)}`;
+        planBtn.onclick = () => openCareerDetail(bestCareerKey);
+      }
+
+      renderResults();
+      renderClasses();
+      renderTeachers();
+      renderPlan();
+      showScreen("dashboardScreen");
+    }
+
+    function renderResults() {
+      const container = document.getElementById("resultsContainer");
+      container.innerHTML = "";
+      const maxCareerScore = 12;
+      const topThree = sortedCareerResults.slice(0, 3);
+      document.getElementById("summaryBox").textContent = `Best fit: ${formatCareerName(topThree[0][0])}`;
+
+      topThree.forEach(([careerKey, score], index) => {
+        const data = careers[careerKey];
+        const level = getAbilityLevel(careerKey);
+        const percentage = Math.round((score / maxCareerScore) * 100);
+
+        const card = document.createElement("div");
+        card.className = "card clickable";
+        card.innerHTML = `
+          <div class="row-top">
+            <div>
+              <div class="meta-badge">${index === 0 ? "Top match" : "Recommended path"}</div>
+              <h3 class="title">${data.icon} ${formatCareerName(careerKey)}</h3>
+              <p class="desc">${data.description}</p>
+            </div>
+            <div class="metric-box">
+              <strong>${percentage}%</strong>
+              <span>match score</span>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Why this fits you</h4>
+            <p>${getWhyFits(careerKey, level)}</p>
+          </div>
+
+          <div class="subcard">
+            <h4>Current level</h4>
+            <p>${levelLabel(level)}. Open this path to view its roadmap, classes, and teacher recommendations.</p>
+          </div>
+        `;
+        card.onclick = () => openCareerDetail(careerKey);
+        container.appendChild(card);
+      });
+    }
+
+    function openCareerDetail(careerKey) {
+      selectedCareerKey = careerKey;
+      const data = careers[careerKey];
+      const level = getAbilityLevel(careerKey);
+      const classes = getCareerClasses(careerKey, level);
+
+      document.getElementById("careerDetailContent").innerHTML = `
+        <div class="card">
+          <div class="row-top">
+            <div>
+              <div class="meta-badge">Career path</div>
+              <h3 class="title">${data.icon} ${formatCareerName(careerKey)}</h3>
+              <p class="desc">${data.description}</p>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Why this fits you</h4>
+            <p>${getWhyFits(careerKey, level)}</p>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <strong>Current level</strong>
+              <span>${levelLabel(level)}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Career outlook</strong>
+              <span>${data.outlook}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Suggested majors</strong>
+              <span>${data.majors.join(", ")}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Required strengths</strong>
+              <span>${data.requiredStrengths.join(", ")}</span>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Next steps</h4>
+            <ul class="roadmap">
+              ${data.roadmap.map((step, i) => `
+                <li>
+                  <div class="step">${i + 1}</div>
+                  <div>${step}</div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h4>Classes for your current level</h4>
+            <div class="chip-list">
+              ${classes.map(item => `<span class="chip-item">${item.title}</span>`).join("")}
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" onclick="showScreen('classesScreen')">Browse related classes</button>
+              <button class="btn btn-secondary" onclick="saveCareerToPlan('${careerKey}')">Save this path to my plan</button>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Parent view</h4>
+            <p>${data.parentView}</p>
+          </div>
+        </div>
+      `;
+
+      showScreen("careerDetailScreen");
+    }
+
+    function renderClasses() {
+      const container = document.getElementById("classesContainer");
+      container.innerHTML = "";
+
+      const topCareer = sortedCareerResults[0][0];
+      const topLevel = getAbilityLevel(topCareer);
+      const recommended = getCareerClasses(topCareer, topLevel);
+
+      recommended.forEach(item => {
+        const teacherNames = item.teacherIds.map(id => teachers[id].name).join(", ");
+        const card = document.createElement("div");
+        card.className = "card clickable";
+        card.innerHTML = `
+          <div class="row-top">
+            <div>
+              <div class="meta-badge">${levelLabel(item.level)} level class</div>
+              <h3 class="title">${item.title}</h3>
+              <p class="desc">${item.description}</p>
+            </div>
+            <div class="metric-box">
+              <strong>${item.rating}</strong>
+              <span>rating</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <strong>Class type</strong>
+              <span>${item.classType}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Format</strong>
+              <span>${item.format}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Duration</strong>
+              <span>${item.duration}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Location</strong>
+              <span>${getClassLocation(item)}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Price</strong>
+              <span>${item.price}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Teachers</strong>
+              <span>${teacherNames}</span>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Why this was recommended</h4>
+            <p>${item.whyFit}</p>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-secondary" onclick="event.stopPropagation(); openClassDetail('${item.id}')">
+              Learn more about this class
+            </button>
+          </div>
+        `;
+        card.onclick = () => openClassDetail(item.id);
+        container.appendChild(card);
+      });
+    }
+
+    function goBackFromClassDetail() {
+      if (previousScreen === "teacherDetailScreen") showScreen("teachersScreen");
+      else if (previousScreen === "careerDetailScreen") showScreen("careerDetailScreen");
+      else showScreen("classesScreen");
+    }
+
+    function openClassDetail(classId) {
+      selectedClassId = classId;
+      const item = classCatalog.find(c => c.id === classId);
+
+      const teacherCards = item.teacherIds.map(id => {
+        const t = teachers[id];
+        return `
+          <div class="teacher-row">
+            <div class="teacher-copy">
+              <h4 class="teacher-name">${t.name}</h4>
+              <div class="teacher-meta">${t.specialty} · ${t.experience} experience · ${t.style}</div>
+            </div>
+            <div class="teacher-actions">
+              <span class="pill-mini">★ ${t.rating}</span>
+              <button class="btn btn-secondary" onclick="event.stopPropagation(); openTeacherDetail('${t.id}')">View profile</button>
+              <button id="save-teacher-${t.id}" class="btn ${isTeacherSaved(t.id) ? 'btn-success' : 'btn-secondary'} save-btn ${isTeacherSaved(t.id) ? 'saved' : ''}" onclick="saveTeacher(event, '${t.id}', '${item.title}')">
+                ${isTeacherSaved(t.id) ? 'Added to plan' : 'Add to plan'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("classDetailContent").innerHTML = `
+        <div class="card">
+          <div class="row-top">
+            <div>
+              <div class="meta-badge">Class detail</div>
+              <h3 class="title">${item.title}</h3>
+              <p class="desc">${item.description}</p>
+            </div>
+            <div class="metric-box">
+              <strong>${item.rating}</strong>
+              <span>rating</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <strong>Career path</strong>
+              <span>${formatCareerName(item.career)}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Level</strong>
+              <span>${levelLabel(item.level)}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Class type</strong>
+              <span>${item.classType}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Format</strong>
+              <span>${item.format}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Duration</strong>
+              <span>${item.duration}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Location</strong>
+              <span>${getClassLocation(item)}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Price</strong>
+              <span>${item.price}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Teachers available</strong>
+              <span>${item.teacherIds.length}</span>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>What you’ll learn</h4>
+            <div class="chip-list">
+              ${item.skills.map(skill => `<span class="chip-item">${skill}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Why this fits you</h4>
+            <p>${item.whyFit}</p>
+          </div>
+
+          <div class="subcard">
+            <h4>Available teachers</h4>
+            <div class="teacher-list">
+              ${teacherCards}
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="saveClassToPlanWithAnimation(event, '${item.id}')">Save class to my plan</button>
+          </div>
+        </div>
+      `;
+      showScreen("classDetailScreen");
+    }
+
+    function renderTeachers() {
+      const container = document.getElementById("teachersContainer");
+      container.innerHTML = "";
+      if (!sortedCareerResults.length) return;
+
+      const topCareer = sortedCareerResults[0][0];
+      const topLevel = getAbilityLevel(topCareer);
+      const recommended = getCareerClasses(topCareer, topLevel);
+      const teacherIds = [...new Set(recommended.flatMap(item => item.teacherIds))];
+
+      teacherIds.forEach(id => {
+        const t = teachers[id];
+        const card = document.createElement("div");
+        card.className = "card clickable";
+        card.innerHTML = `
+          <div class="row-top">
+            <div>
+              <div class="meta-badge">Teacher recommendation</div>
+              <h3 class="title">${t.name}</h3>
+              <p class="desc">${t.bio}</p>
+            </div>
+            <div class="metric-box">
+              <strong>${t.rating}</strong>
+              <span>rating</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <strong>Specialty</strong>
+              <span>${t.specialty}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Teaching style</strong>
+              <span>${t.style}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Experience</strong>
+              <span>${t.experience}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Classes offered</strong>
+              <span>${t.classes.length}</span>
+            </div>
+          </div>
+        `;
+        card.onclick = () => openTeacherDetail(id);
+        container.appendChild(card);
+      });
+    }
+
+    function openTeacherDetail(teacherId) {
+      selectedTeacherId = teacherId;
+      const t = teachers[teacherId];
+      const offeredClasses = t.classes.map(id => classCatalog.find(c => c.id === id)).filter(Boolean);
+
+      document.getElementById("teacherDetailContent").innerHTML = `
+        <div class="card">
+          <div class="row-top">
+            <div>
+              <div class="meta-badge">Teacher profile</div>
+              <h3 class="title">${t.name}</h3>
+              <p class="desc">${t.bio}</p>
+            </div>
+            <div class="metric-box">
+              <strong>${t.rating}</strong>
+              <span>rating</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <strong>Specialty</strong>
+              <span>${t.specialty}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Style</strong>
+              <span>${t.style}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Experience</strong>
+              <span>${t.experience}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Classes available</strong>
+              <span>${offeredClasses.map(c => c.title).join(", ")}</span>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Classes taught by this teacher</h4>
+            <div class="chip-list">
+              ${offeredClasses.map(c => `<span class="chip-item">${c.title}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="save-profile-teacher-${t.id}" class="btn ${isTeacherSaved(t.id) ? 'btn-success' : 'btn-primary'} save-btn ${isTeacherSaved(t.id) ? 'saved' : ''}" onclick="saveTeacher(event, '${t.id}', 'teacher profile')">
+              ${isTeacherSaved(t.id) ? 'Added to your plan' : 'Add teacher to my plan'}
+            </button>
+          </div>
+        </div>
+      `;
+      showScreen("teacherDetailScreen");
+    }
+
+    function saveCareerToPlan(careerKey) {
+      const level = getAbilityLevel(careerKey);
+      const classes = getCareerClasses(careerKey, level);
+      savedPlan = {
+        careerKey,
+        level,
+        nextClassId: classes.length ? classes[0].id : null,
+        teacherIds: savedPlan?.teacherIds || []
+      };
+      renderPlan();
+      showScreen("planScreen");
+    }
+
+    function saveClassToPlan(classId) {
+      const item = classCatalog.find(c => c.id === classId);
+      savedPlan = {
+        careerKey: item.career,
+        level: item.level,
+        nextClassId: item.id,
+        teacherIds: savedPlan?.teacherIds || []
+      };
+      renderPlan();
+      showCartToast(`${item.title} was added to your plan.`);
+      showScreen("planScreen");
+    }
+
+    function saveClassToPlanWithAnimation(event, classId) {
+      animateAddToPlan(event.currentTarget);
+      saveClassToPlan(classId);
+    }
+
+    function renderPlan() {
+      const container = document.getElementById("planContent");
+
+      if (!savedPlan) {
+        container.innerHTML = `
+          <div class="card empty-state">
+            <h3>No plan saved yet</h3>
+            <p>Open a career, class, or teacher recommendation and save one to turn your result into something you can continue using.</p>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="showScreen('resultsScreen')">Go to career matches</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const career = careers[savedPlan.careerKey];
+      const nextClass = savedPlan.nextClassId ? classCatalog.find(c => c.id === savedPlan.nextClassId) : null;
+      const availableTeachers = nextClass ? nextClass.teacherIds.map(id => teachers[id]) : [];
+      const chosenTeachers = (savedPlan.teacherIds || []).map(id => teachers[id]).filter(Boolean);
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="row-top">
+            <div>
+              <div class="meta-badge">Saved plan</div>
+              <h3 class="title">${career.icon} ${formatCareerName(savedPlan.careerKey)}</h3>
+              <p class="desc">${getWhyFits(savedPlan.careerKey, savedPlan.level)}</p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <strong>Current level</strong>
+              <span>${levelLabel(savedPlan.level)}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Next class</strong>
+              <span>${nextClass ? nextClass.title : "Not selected yet"}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Available teachers</strong>
+              <span>${availableTeachers.length ? availableTeachers.map(t => t.name).join(", ") : "—"}</span>
+            </div>
+            <div class="info-pill">
+              <strong>Chosen teachers</strong>
+              <span>${chosenTeachers.length ? chosenTeachers.map(t => t.name).join(", ") : "None yet"}</span>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Your next move</h4>
+            <p>${nextClass ? nextClass.whyFit : "Choose a class to define the next move in your plan."}</p>
+          </div>
+
+          <div class="actions">
+            ${nextClass ? `<button class="btn btn-primary" onclick="openClassDetail('${nextClass.id}')">View details</button>` : ""}
+            <button class="btn btn-secondary" onclick="openCareerDetail('${savedPlan.careerKey}')">Open career path</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function showCartToast(text) {
+      const toast = document.getElementById("cartToast");
+      document.getElementById("cartToastText").textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showCartToast._timer);
+      showCartToast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1700);
+    }
+
+    function animateAddToPlan(targetButton) {
+      const fly = document.getElementById("cartFly");
+      const from = targetButton.getBoundingClientRect();
+      const endX = window.innerWidth - 52;
+      const endY = window.innerHeight - 46;
+
+      fly.style.left = `${from.left + from.width / 2 - 8}px`;
+      fly.style.top = `${from.top + from.height / 2 - 8}px`;
+      fly.style.opacity = "1";
+      fly.style.transition = "none";
+
+      requestAnimationFrame(() => {
+        fly.style.transition = "transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s ease";
+        fly.style.transform = `translate(${endX - (from.left + from.width / 2)}px, ${endY - (from.top + from.height / 2)}px) scale(.4)`;
+        fly.style.opacity = ".18";
+      });
+
+      setTimeout(() => {
+        fly.style.transition = "none";
+        fly.style.transform = "translate(0,0) scale(1)";
+        fly.style.opacity = "0";
+      }, 580);
+    }
+
+    function updateTeacherButtons(teacherId) {
+      document.querySelectorAll(`#save-teacher-${teacherId}, #save-profile-teacher-${teacherId}`).forEach(btn => {
+        btn.classList.add("saved");
+        btn.classList.remove("btn-primary", "btn-secondary");
+        btn.classList.add("btn-success");
+        btn.textContent = btn.id.startsWith("save-profile") ? "Added to your plan" : "Added to plan";
+      });
+    }
+
+    function saveTeacher(event, teacherId, sourceLabel) {
+      event.stopPropagation();
+
+      if (!savedTeachers.includes(teacherId)) {
+        savedTeachers.push(teacherId);
+        persistSavedTeachers();
+      }
+
+      const teacher = teachers[teacherId];
+      updateTeacherButtons(teacherId);
+      animateAddToPlan(event.currentTarget);
+
+      if (!savedPlan) {
+        const bestCareerKey = sortedCareerResults?.[0]?.[0] || "Marketing";
+        savedPlan = {
+          careerKey: bestCareerKey,
+          level: getAbilityLevel(bestCareerKey),
+          nextClassId: null,
+          teacherIds: []
+        };
+      }
+
+      if (!savedPlan.teacherIds) savedPlan.teacherIds = [];
+      if (!savedPlan.teacherIds.includes(teacherId)) {
+        savedPlan.teacherIds.push(teacherId);
+      }
+
+      showCartToast(`${teacher.name} was added to your plan from ${sourceLabel}.`);
+      renderPlan();
+    }
+
+    function formatCareerName(key) {
+      return key.replace(/([A-Z])/g, " $1").trim();
+    }
+
+    function capitalize(name) {
+      if (!name) return "Student";
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
+    showScreen("welcomeScreen");
+  </script>
+</body>
+</html>
